@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Farmer Market Connect</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">
+      <i class="fas fa-leaf"></i> FarmerConnect
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#register">Register</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-buttons">
+      <button class="btn btn-outline" onclick="openModal('loginModal')">Login</button>
+      <button class="btn btn-primary" onclick="openModal('registerModal')">Sign Up</button>
+    </div>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <span class="badge">🌾 #22 Project</span>
+      <h1>Farmer Market <span class="highlight">Connect</span></h1>
+      <p>Connecting farmers directly with buyers. No middlemen, transparent prices, better earnings.</p>
+      <div class="hero-buttons">
+        <button class="btn btn-primary btn-lg" onclick="openModal('registerModal')">
+          <i class="fas fa-user-plus"></i> Join as Farmer
+        </button>
+        <button class="btn btn-outline btn-lg" onclick="scrollTo('products')">
+          <i class="fas fa-search"></i> Browse Products
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><h3>500+</h3><p>Farmers</p></div>
+        <div class="stat"><h3>1200+</h3><p>Products</p></div>
+        <div class="stat"><h3>3000+</h3><p>Buyers</p></div>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="hero-card floating">
+        <i class="fas fa-tractor fa-4x"></i>
+        <p>Farm Fresh Directly To You</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES SECTION -->
+  <section class="features" id="features">
+    <div class="container">
+      <h2 class="section-title">What We Solve</h2>
+      <p class="section-sub">Everything you need to buy and sell agricultural products</p>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-user-check"></i></div>
+          <h3>Farmer Registration</h3>
+          <p>Easy sign-up for farmers to list their produce and reach thousands of buyers directly.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-box-open"></i></div>
+          <h3>Product Listings</h3>
+          <p>Upload agricultural products with quantity, price, photos and detailed descriptions.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-search"></i></div>
+          <h3>Smart Search</h3>
+          <p>Buyers can search, filter and find the exact produce they need across all farmers.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-comments"></i></div>
+          <h3>Direct Communication</h3>
+          <p>Built-in messaging for buyers and farmers to negotiate and confirm deals instantly.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+          <h3>Market Prices</h3>
+          <p>Transparent, real-time market pricing so farmers can get the best value for their crops.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+          <h3>Secure Platform</h3>
+          <p>Verified profiles and secure transactions for both farmers and buyers on the platform.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS SECTION -->
+  <section class="products" id="products">
+    <div class="container">
+      <h2 class="section-title">Browse Products</h2>
+      <p class="section-sub">Fresh produce listed by verified farmers near you</p>
+
+      <!-- Search Bar -->
+      <div class="search-bar">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Search for wheat, rice, tomatoes..." oninput="filterProducts()"/>
+        <select id="categoryFilter" onchange="filterProducts()">
+          <option value="">All Categories</option>
+          <option value="Grain">Grains</option>
+          <option value="Vegetable">Vegetables</option>
+          <option value="Fruit">Fruits</option>
+          <option value="Dairy">Dairy</option>
+        </select>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="products-grid" id="productsGrid">
+        <!-- Cards injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- REGISTER SECTION -->
+  <section class="register-section" id="register">
+    <div class="container">
+      <div class="register-grid">
+        <div class="register-info">
+          <h2>Join as a <span class="highlight">Farmer</span></h2>
+          <p>Start selling your produce directly to buyers and increase your income by cutting out the middleman.</p>
+          <ul class="benefits">
+            <li><i class="fas fa-check-circle"></i> Free registration</li>
+            <li><i class="fas fa-check-circle"></i> List unlimited products</li>
+            <li><i class="fas fa-check-circle"></i> Direct buyer enquiries</li>
+            <li><i class="fas fa-check-circle"></i> Real-time price info</li>
+            <li><i class="fas fa-check-circle"></i> Verified farmer badge</li>
+          </ul>
+        </div>
+        <div class="register-form-box">
+          <h3>Farmer Registration</h3>
+          <form id="farmerForm" onsubmit="submitFarmerForm(event)">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" placeholder="Your full name" required />
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" placeholder="+91 XXXXXXXXXX" required />
+            </div>
+            <div class="form-group">
+              <label>Village / Location</label>
+              <input type="text" placeholder="Village, District, State" required />
+            </div>
+            <div class="form-group">
+              <label>Primary Crop</label>
+              <select required>
+                <option value="">Select main crop</option>
+                <option>Wheat</option>
+                <option>Rice</option>
+                <option>Vegetables</option>
+                <option>Fruits</option>
+                <option>Cotton</option>
+                <option>Sugarcane</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" placeholder="farmer@example.com" required />
+            </div>
+            <div class="form-group">
+              <label>Password</label>
+              <input type="password" placeholder="Create a strong password" required />
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">
+              <i class="fas fa-seedling"></i> Register as Farmer
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-it-works">
+    <div class="container">
+      <h2 class="section-title">How It Works</h2>
+      <p class="section-sub">Simple steps to get started</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Register</h3>
+          <p>Farmer signs up and creates their profile with location and crop details.</p>
+        </div>
+        <div class="step-arrow"><i class="fas fa-arrow-right"></i></div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>List Products</h3>
+          <p>Upload product listings with photos, quantity, and your asking price.</p>
+        </div>
+        <div class="step-arrow"><i class="fas fa-arrow-right"></i></div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Buyer Finds You</h3>
+          <p>Buyers search and discover your products through our smart search.</p>
+        </div>
+        <div class="step-arrow"><i class="fas fa-arrow-right"></i></div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <h3>Connect & Sell</h3>
+          <p>Communicate directly, agree on price, and complete the transaction.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT / ENQUIRY SECTION -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <h2 class="section-title">Buyer Enquiry</h2>
+      <p class="section-sub">Looking to buy fresh produce? Send us your requirement</p>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="contact-item">
+            <i class="fas fa-phone"></i>
+            <div>
+              <h4>Call Us</h4>
+              <p>+91 98765 43210</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <div>
+              <h4>Email Us</h4>
+              <p>support@farmerconnect.in</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <div>
+              <h4>Location</h4>
+              <p>Serving Pan India</p>
+            </div>
+          </div>
+        </div>
+        <form class="contact-form" onsubmit="submitEnquiry(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Your Name</label>
+              <input type="text" placeholder="Buyer name" required />
+            </div>
+            <div class="form-group">
+              <label>Phone</label>
+              <input type="tel" placeholder="+91 XXXXXXXXXX" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Product Required</label>
+            <input type="text" placeholder="e.g. 100 kg Basmati Rice" required />
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea rows="4" placeholder="Tell us your requirement, quantity, location..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">
+            <i class="fas fa-paper-plane"></i> Send Enquiry
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3><i class="fas fa-leaf"></i> FarmerConnect</h3>
+          <p>Empowering farmers by connecting them directly with buyers across India.</p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#register">Register</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Categories</h4>
+          <ul>
+            <li><a href="#">Grains & Pulses</a></li>
+            <li><a href="#">Vegetables</a></li>
+            <li><a href="#">Fruits</a></li>
+            <li><a href="#">Dairy Products</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Use</a></li>
+            <li><a href="#">About Us</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 FarmerConnect — Project #22 | Farmer Market Connect</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LOGIN MODAL -->
+  <div class="modal" id="loginModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('loginModal')">&times;</button>
+      <h2><i class="fas fa-sign-in-alt"></i> Login</h2>
+      <form onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="your@email.com" required />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" placeholder="Your password" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Login</button>
+        <p class="modal-switch">Don't have an account? <a onclick="switchModal('loginModal','registerModal')">Sign Up</a></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- REGISTER MODAL -->
+  <div class="modal" id="registerModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('registerModal')">&times;</button>
+      <h2><i class="fas fa-user-plus"></i> Sign Up</h2>
+      <div class="role-toggle">
+        <button class="role-btn active" id="farmerBtn" onclick="setRole('farmer')">🌾 Farmer</button>
+        <button class="role-btn" id="buyerBtn" onclick="setRole('buyer')">🛒 Buyer</button>
+      </div>
+      <form onsubmit="handleRegister(event)">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" placeholder="Your full name" required />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="your@email.com" required />
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" placeholder="+91 XXXXXXXXXX" required />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" placeholder="Create password" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+        <p class="modal-switch">Already have an account? <a onclick="switchModal('registerModal','loginModal')">Login</a></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- PRODUCT DETAIL MODAL -->
+  <div class="modal" id="productModal">
+    <div class="modal-content wide">
+      <button class="modal-close" onclick="closeModal('productModal')">&times;</button>
+      <div id="productModalContent"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast"></div>
+
+  <!-- SCROLL TO TOP -->
+  <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
